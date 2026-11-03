@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nerira",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Connecte ChatGPT à votre espace Nerira avec votre compte : commandes, production, clients, catalogue, réservations, bons de livraison et relevés, dans une ou plusieurs organisations, avec vos droits.",
   "author": {
     "name": "Nerira",
@@ -25,6 +25,8 @@
         "shortDescription": "Commandes et production",
         "longDescription": "Nerira gère les commandes des professionnels et les réservations de la boutique en ligne des artisans boulangers. Connecté avec votre compte Nerira, ChatGPT consulte vos commandes, clients, catalogue, production, réservations, bons de livraison et relevés, et peut, si vous l'autorisez, préparer une commande brouillon, en changer les lignes ou mettre à jour une fiche, avec vos droits. Les actions sensibles (équipe, abonnement, paiements, remboursements) restent dans Nerira. Offres Pro et Business.",
         "developerName": "Nerira",
+        "category": "Business & Operations",
+        "capabilities": ["Read", "Write"],
         "websiteURL": "https://nerira.com/ai-assistants",
         "supportURL": "https://nerira.com/ai-assistants",
         "privacyPolicyURL": "https://nerira.com/privacy",

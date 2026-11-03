@@ -1,6 +1,7 @@
 ---
 name: premiers-pas
-description: Premiers pas avec Nerira dans la conversation : vérifier la connexion, choisir l'organisation, puis proposer le point du jour, le suivi des commandes ou les documents clients. À utiliser juste après la connexion de Nerira, ou quand l'utilisateur demande « que peux-tu faire avec Nerira ? ».
+description: >-
+  Premiers pas avec Nerira dans la conversation : vérifier la connexion, choisir l'organisation, puis proposer le point du jour, le suivi des commandes ou les documents clients. À utiliser juste après la connexion de Nerira, ou quand l'utilisateur demande « que peux-tu faire avec Nerira ? ».
 ---
 
 # Premiers pas avec Nerira

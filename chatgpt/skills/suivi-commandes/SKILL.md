@@ -14,12 +14,12 @@ Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une b
 ## Retrouver le client
 
 - Si l'utilisateur donne un nom, utilise `search` avec ce nom, puis garde l'identifiant `customer:<id>` du résultat.
-- Sinon `customers_list` (`activeOnly: true`) et choisis le client par son nom. En cas de doute entre plusieurs clients, demande lequel.
+- Sinon `customers_list` (`activeOnly: true`, toutes les pages : `offset` = `next_offset` tant que `has_more` est vrai) et choisis le client par son nom. En cas de doute entre plusieurs clients, demande lequel.
 
 ## Lire les commandes
 
 - `orders_list` avec `customerId` et/ou `deliveryDateFrom` / `deliveryDateTo` (dates au format AAAA-MM-JJ, fuseau Europe/Paris), `includeItems: true` pour le détail des articles.
-- Pagination : tant que `has_more` est vrai, rappelle l'outil avec `cursor` = `next_cursor`.
+- Pagination : tant que `has_more` est vrai, rappelle l'outil avec `cursor` = `next_cursor`. Si tu t'arrêtes avant la fin, dis que la liste est incomplète.
 - Statuts : `draft` brouillon, `submitted` envoyée (à valider), `confirmed` confirmée, `cancelled` annulée.
 
 ## Réponse

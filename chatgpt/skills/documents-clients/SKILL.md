@@ -11,6 +11,10 @@ Lecture seule, avec les outils MCP « nerira ». Commence par identifier le clie
 
 Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une boutique ou une organisation, appelle `organizations_list`, retrouve son `id` et passe `organizationId` à chaque outil. Sinon, n'en passe pas : l'organisation par défaut est utilisée. Si plusieurs organisations sont possibles et que la demande est ambiguë, demande laquelle. Ne mélange jamais les résultats de plusieurs organisations sans dire d'où vient chacun.
 
+## Pagination
+
+Les listes (`customers_list`, `delivery_notes_list`, `statements_list`, `price_grids_list`) renvoient `has_more` et `next_offset` : tant que `has_more` est vrai, rappelle l'outil avec `offset` = `next_offset`. Si tu t'arrêtes avant la fin, dis que la liste est incomplète.
+
 ## Bons de livraison
 
 - `delivery_notes_list` avec `customerId`, et `deliveryDate` (un jour) ou `deliveryDateFrom` / `deliveryDateTo` (une période). Statuts : `draft` brouillon, `issued` émis, `voided` annulé.

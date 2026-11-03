@@ -27,7 +27,7 @@ Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une b
 
 ## Réservations de la boutique en ligne
 
-Si l'organisation vend aux particuliers : `b2c_reservations_list` avec `pickupDateFrom` et `pickupDateTo`, `limit` 200 (ignore l'outil s'il n'existe pas ou refuse l'accès). Tant que `next_offset` n'est pas nul, rappelle l'outil avec `offset`.
+Si l'organisation vend aux particuliers : `b2c_reservations_list` avec `pickupDateFrom` et `pickupDateTo`, `limit` 200 (si l'outil n'existe pas, l'organisation ne vend pas aux particuliers : n'en parle pas ; s'il refuse l'accès ou échoue, dis que les réservations ne sont pas comptées). Tant que `next_offset` n'est pas nul, rappelle l'outil avec `offset`.
 
 - Comptent : `confirmed`, `preparing`, `ready`, `awaiting_deposit` (acompte attendu) et `pending_confirmation` (à valider par la boutique), ces deux derniers à signaler à part.
 - Ignore : `cancelled`, `rejected`, `expired`, `collected`, `no_show`.
@@ -42,4 +42,6 @@ Un tableau par date : article, quantité professionnels (confirmées), quantité
 - brouillons non envoyés (nombre et clients) ;
 - réservations en attente d'acompte ou de validation par la boutique.
 
-Additionne seulement des articles identiques (même nom). Ne déduis aucune recette ni quantité de matière première.
+Regroupe par identifiant d'article : `catalog_item_id` des lignes de commande (nom : `catalog_item_name`) et des lignes de réservation (nom : `name_snapshot`). N'additionne jamais deux lignes sur la seule ressemblance du nom ; une ligne de réservation sans `catalog_item_id` reste à part, sous son nom. Ignore les lignes de réservation où `is_order_extra` est vrai (sac, carte : pas un produit à préparer). Ne déduis aucune recette ni quantité de matière première.
+
+Si une source n'a pas pu être lue en entier (outil refusé, erreur, pages non lues), dis-le en tête de réponse : le total ne couvre alors que ce qui a été lu.

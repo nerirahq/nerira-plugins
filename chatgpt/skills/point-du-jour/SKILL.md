@@ -9,6 +9,8 @@ Donne en une minute ce qui demande une action aujourd'hui, à partir des outils 
 
 ## Étapes
 
+Pagination : `orders_list` renvoie `has_more` et `next_cursor` (rappelle l'outil avec `cursor`) ; les autres listes renvoient `has_more` et `next_offset` (rappelle-les avec `offset`). Lis toutes les pages avant de compter ; si tu t'arrêtes avant la fin, dis que la liste est incomplète, ne la présente jamais comme exhaustive.
+
 0. Organisation : si l'utilisateur en nomme une, `organizations_list` puis `organizationId` à chaque appel ci-dessous ; sinon l'organisation par défaut. S'il demande « toutes mes boutiques », fais le point organisation par organisation, avec un titre pour chacune.
 1. `system_health` : vérifie que la connexion répond. Si elle échoue, dis-le simplement (connexion expirée, organisation non autorisée ou offre sans l'assistant) et arrête-toi.
 2. `operations_agent_brief` sans objectif : récupère les actions prioritaires et les points bloquants.
