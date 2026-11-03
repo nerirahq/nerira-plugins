@@ -4,7 +4,7 @@ Connecte ChatGPT ou Codex à votre espace Nerira avec votre compte : commandes, 
 
 - `plugin.json` : présentation du plugin (format Agent Plugins, extension `com.openai`).
 - `mcp.json` : serveur MCP `https://mcp.nerira.com/mcp`, connexion OAuth avec enregistrement dynamique du client.
-- `skills/` : premiers pas, point du jour, suivi des commandes et documents clients (mêmes compétences que le plugin Claude).
+- `skills/` : premiers pas, point du jour, production, clients sans commande, prise de commande, suivi des commandes et documents clients (mêmes compétences que le plugin Claude).
 - `assets/` : icônes.
 
 À la connexion, vous vous identifiez avec votre compte Nerira, saisissez votre code de vérification, puis choisissez les organisations et le niveau d'accès de chacune (lecture seule, ou lecture et écriture). L'assistant demande une confirmation avant chaque modification.

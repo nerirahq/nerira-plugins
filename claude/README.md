@@ -1,6 +1,6 @@
 # Plugin Claude Nerira
 
-Ce plugin connecte Claude à votre espace Nerira, avec votre compte et vos droits : commandes, production, clients, catalogue, réservations, bons de livraison, relevés et grilles tarifaires. Si vous l'autorisez, Claude peut aussi préparer des commandes brouillon, en changer les lignes et mettre à jour vos fiches, en vous demandant de confirmer chaque modification. Claude peut ensuite répondre à des questions comme « fais le point du jour », « qu'est-ce qui part mardi chez l'Hôtel du Vieux Port ? » ou « retrouve le bon de livraison de vendredi ».
+Ce plugin connecte Claude à votre espace Nerira, avec votre compte et vos droits : commandes, production, clients, catalogue, réservations, bons de livraison, relevés et grilles tarifaires. Si vous l'autorisez, Claude peut aussi préparer des commandes brouillon, en changer les lignes et mettre à jour vos fiches, en vous demandant de confirmer chaque modification. Claude peut ensuite répondre à des questions comme « fais le point du jour », « combien de baguettes demain ? », « qui n'a pas encore commandé pour demain ? » ou « retrouve le bon de livraison de vendredi », et préparer une commande reçue par téléphone.
 
 ## Connexion avec votre compte Nerira (par défaut)
 
@@ -40,6 +40,9 @@ claude mcp add --transport http nerira https://mcp.nerira.com/mcp --header "Auth
 - **point-du-jour** : commandes à valider ou en retard, production du jour et du lendemain, réservations à remettre, bons de livraison du jour.
 - **suivi-commandes** : commandes d'un client, d'une date ou d'une période, avec le détail des articles.
 - **documents-clients** : bons de livraison, relevés mensuels et grilles tarifaires d'un client.
+- **prendre-commande** : prépare une commande à partir d'une demande en langage courant (« Café Horizon, vendredi : 20 baguettes »), montre le récapitulatif, puis la crée et l'envoie seulement après votre confirmation. Demande l'accès en lecture et écriture.
+- **production** : quantités à produire par article pour une date ou une période, commandes des professionnels et réservations de la boutique réunies.
+- **clients-sans-commande** : clients habituels qui n'ont pas encore commandé pour demain et brouillons non envoyés, à relancer avant l'heure limite.
 
 ## Sécurité
 
@@ -49,7 +52,7 @@ claude mcp add --transport http nerira https://mcp.nerira.com/mcp --header "Auth
 
 ## Données envoyées
 
-- Le plugin ne contient aucun programme : il déclare le serveur MCP de Nerira (`https://mcp.nerira.com/mcp`) et trois compétences, qui sont des instructions en français pour Claude.
+- Le plugin ne contient aucun programme : il déclare le serveur MCP de Nerira (`https://mcp.nerira.com/mcp`) et six compétences, qui sont des instructions en français pour Claude.
 - Claude n'envoie à Nerira que les arguments des outils qu'il appelle (par exemple une date, un client ou les lignes d'une commande), pour les organisations que vous avez autorisées. Nerira ne reçoit pas vos conversations.
 - Nerira conserve un journal technique des appels et des connexions (date, outil, organisation, empreinte de l'adresse IP) pour la sécurité et les limites de votre offre.
 - Détails : [nerira.com/ai-assistants](https://nerira.com/ai-assistants), [politique de confidentialité](https://nerira.com/privacy). Contact : contact@nerira.com.
