@@ -23,6 +23,8 @@ Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une b
 
 ## Réponse
 
+Jour de la semaine : calcule-le à partir de la date (calendrier grégorien, fuseau Europe/Paris), ne le devine jamais ; en cas de doute, n'écris que la date.
+
 - **À relancer** : clients habituels sans commande, avec leur dernière commande ce jour-là (date et nombre d'articles).
 - **Brouillons non envoyés** : client et contenu.
 - **Ont déjà commandé** : nombre seulement.

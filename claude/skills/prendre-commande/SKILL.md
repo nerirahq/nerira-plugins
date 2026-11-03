@@ -23,6 +23,8 @@ Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une b
 
 ## Confirmer avant d'écrire
 
+Jour de la semaine : calcule-le à partir de la date (calendrier grégorien, fuseau Europe/Paris), ne le devine jamais ; en cas de doute, n'écris que la date.
+
 Montre un récapitulatif court et attends un « oui » explicite :
 
 - client, date de livraison en toutes lettres, établissement s'il y en a plusieurs ;

@@ -22,6 +22,8 @@ Donne en une minute ce qui demande une action aujourd'hui, à partir des outils 
 
 ## Réponse
 
+Jour de la semaine : calcule-le à partir de la date (calendrier grégorien, fuseau Europe/Paris), ne le devine jamais ; en cas de doute, n'écris que la date.
+
 En français, court, dans cet ordre, en sautant ce qui est vide :
 
 - **À valider** : nombre, puis les clients (et l'heure limite si elle est connue).

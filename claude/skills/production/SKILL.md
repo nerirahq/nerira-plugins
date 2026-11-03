@@ -34,6 +34,8 @@ Si l'organisation vend aux particuliers : `b2c_reservations_list` avec `pickupDa
 
 ## Réponse
 
+Jour de la semaine : calcule-le à partir de la date (calendrier grégorien, fuseau Europe/Paris), ne le devine jamais ; en cas de doute, n'écris que la date.
+
 Un tableau par date : article, quantité professionnels (confirmées), quantité boutique, total. Sous le tableau :
 
 - commandes envoyées non validées, avec les quantités qu'elles ajouteraient ;

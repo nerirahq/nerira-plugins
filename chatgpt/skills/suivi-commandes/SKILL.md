@@ -24,6 +24,8 @@ Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une b
 
 ## Réponse
 
+Jour de la semaine : calcule-le à partir de la date (calendrier grégorien, fuseau Europe/Paris), ne le devine jamais ; en cas de doute, n'écris que la date.
+
 - Une ligne par commande : date de livraison, client, statut en français, nombre d'articles.
 - Pour une comparaison, un petit tableau par article (quantité par semaine ou par jour).
 - Signale les commandes envoyées dont la date est passée.
