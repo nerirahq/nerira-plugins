@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "nerira": {
+      "type": "streamable-http",
+      "url": "https://mcp.nerira.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

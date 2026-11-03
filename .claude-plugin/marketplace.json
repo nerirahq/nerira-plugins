@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "nerira",
-      "source": "./nerira",
+      "source": "./claude",
       "description": "Connecte Claude à votre espace Nerira : commandes, production, réservations, bons de livraison et relevés, avec votre compte Nerira et vos droits, dans une ou plusieurs organisations.",
       "category": "productivity"
     }
