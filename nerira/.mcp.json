@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nerira": {
+      "type": "http",
+      "url": "https://mcp.nerira.com/mcp"
+    }
+  }
+}

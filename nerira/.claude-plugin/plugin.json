@@ -1,0 +1,21 @@
+{
+  "name": "nerira",
+  "version": "1.2.0",
+  "description": "Connecte Claude à votre espace Nerira avec votre compte : commandes, production, clients, catalogue, réservations, bons de livraison et relevés, dans une ou plusieurs organisations, avec vos droits.",
+  "author": {
+    "name": "Nerira",
+    "email": "contact@nerira.com",
+    "url": "https://nerira.com"
+  },
+  "homepage": "https://nerira.com/ai-assistants",
+  "keywords": [
+    "nerira",
+    "boulangerie",
+    "commandes",
+    "réservations",
+    "production",
+    "bons de livraison"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/nerirahq/nerira-plugins"
+}
