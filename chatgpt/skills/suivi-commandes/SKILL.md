@@ -28,4 +28,4 @@ Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une b
 - Pour une comparaison, un petit tableau par article (quantité par semaine ou par jour).
 - Signale les commandes envoyées dont la date est passée.
 
-Tu ne peux ni créer ni modifier une commande avec ce plugin : renvoie l'utilisateur vers Nerira pour valider ou corriger.
+Ce suivi ne modifie rien. Si l'utilisateur veut corriger, envoyer ou valider une commande et que la connexion a l'accès en lecture et écriture, propose de préparer la modification avec les outils d'écriture de Nerira, puis demande sa confirmation avant de l'envoyer ; en lecture seule, indique qu'il peut le faire dans Nerira.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nerira",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connecte ChatGPT à votre espace Nerira avec votre compte : commandes, production, clients, catalogue, réservations, bons de livraison et relevés, dans une ou plusieurs organisations, avec vos droits.",
   "author": {
     "name": "Nerira",
