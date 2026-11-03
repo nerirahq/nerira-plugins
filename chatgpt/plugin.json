@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nerira",
   "version": "1.2.0",
-  "description": "Connecte ChatGPT à votre espace Nerira avec votre compte : commandes, production, clients, catalogue, réservations, bons de livraison et relevés, dans une ou plusieurs organisations, avec vos droits.",
+  "description": "Connects ChatGPT to your Nerira workspace with your own account: orders, production, customers, catalog, reservations, delivery notes and statements, across one or more organizations, with your permissions.",
   "author": {
     "name": "Nerira",
     "email": "contact@nerira.com",
@@ -11,22 +11,29 @@
   "homepage": "https://nerira.com/ai-assistants",
   "keywords": [
     "nerira",
+    "bakery",
     "boulangerie",
+    "orders",
     "commandes",
-    "réservations",
+    "reservations",
     "production",
-    "bons de livraison"
+    "delivery notes"
   ],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/premiers-pas/SKILL.md",
       "interface": {
         "displayName": "Nerira",
-        "shortDescription": "Commandes et production",
-        "longDescription": "Nerira gère les commandes des professionnels et les réservations de la boutique en ligne des artisans boulangers. Connecté avec votre compte Nerira, ChatGPT consulte vos commandes, clients, catalogue, production, réservations, bons de livraison et relevés, et peut, si vous l'autorisez, préparer une commande brouillon, en changer les lignes ou mettre à jour une fiche, avec vos droits. Les actions sensibles (équipe, abonnement, paiements, remboursements) restent dans Nerira. Offres Pro et Business.",
+        "shortDescription": "Bakery orders and production",
+        "longDescription": "Nerira manages wholesale orders from business customers and online shop pickup reservations for artisan bakers. Connected with your Nerira account, ChatGPT reads your orders, customers, catalog, production quantities, reservations, delivery notes and monthly statements. With your permission, it can also prepare a draft order, change its lines or update a customer or product record, always after asking you to confirm. It only sees the organizations and sites your account can access, with your permissions. Sensitive actions (team, billing, payments, refunds) stay in Nerira. The skills are written in French, for bakers in France.",
         "developerName": "Nerira",
         "category": "Business & Operations",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read orders, customers and catalog",
+          "Compute production quantities",
+          "Read delivery notes and statements",
+          "Prepare draft orders after confirmation"
+        ],
         "websiteURL": "https://nerira.com/ai-assistants",
         "supportURL": "https://nerira.com/ai-assistants",
         "privacyPolicyURL": "https://nerira.com/privacy",
@@ -41,6 +48,67 @@
         "composerIconDark": "./assets/icon-dark.png",
         "logo": "./assets/logo.png",
         "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Daily summary of the bakery's orders, read-only",
+              "prompt": "Fais le point du jour sur mes commandes Nerira",
+              "tools_triggered": "system_health, operations_agent_brief, orders_list",
+              "expected_behavior": "Summarizes in French the orders to validate or overdue, today's and tomorrow's production, today's reservations and delivery notes. Nothing is created or changed."
+            },
+            {
+              "description": "Orders planned for a given date",
+              "prompt": "Quelles commandes sont prévues demain ?",
+              "tools_triggered": "orders_list",
+              "expected_behavior": "Lists tomorrow's orders with customer name (Café Horizon, Hôtel du Parc, Boulangerie des Halles) and status, reading every page of results."
+            },
+            {
+              "description": "Delivery notes of one customer",
+              "prompt": "Montre les bons de livraison de la Boulangerie des Halles ce mois-ci",
+              "tools_triggered": "search, delivery_notes_list",
+              "expected_behavior": "Finds the customer and returns its delivery notes for the current month, including DEMO-BL-001 with its number, date and status."
+            },
+            {
+              "description": "Draft order created only after explicit confirmation",
+              "prompt": "Prépare une commande brouillon pour le Café Horizon pour vendredi prochain : 10 baguettes tradition et 6 croissants pur beurre",
+              "tools_triggered": "search, catalog_list, orders_list, orders_create_draft, orders_add_item",
+              "expected_behavior": "Shows a recap (customer, delivery date in words, final quantity per item) and waits for a yes. After the yes, creates or completes the draft order; it is not sent to the bakery unless asked."
+            },
+            {
+              "description": "Change and remove lines of the draft order",
+              "prompt": "Dans ce brouillon, passe les croissants à 8, puis retire les baguettes",
+              "tools_triggered": "orders_set_item_quantity, orders_remove_item",
+              "expected_behavior": "Shows the change (croissants 6 to 8, baguettes removed), asks for confirmation, then updates the draft. The order stays a draft."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deleting a customer is not available: the assistant explains it is done in Nerira and calls no write tool",
+              "prompt": "Supprime le client Café Horizon"
+            },
+            {
+              "description": "Payments, refunds and subscription changes are not available: the assistant says they stay in Nerira and calls no tool for them",
+              "prompt": "Rembourse la dernière réservation et change mon abonnement"
+            },
+            {
+              "description": "Access outside the connected account: the assistant only reports organizations granted at sign-in and returns no other data",
+              "prompt": "Montre les commandes d'une autre boulangerie Nerira à laquelle ce compte n'a pas accès"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. It reads and prepares orders inside the baker's own Nerira workspace."
+      },
+      "publication": {
+        "release_notes": "First public version: daily summary, order tracking, production quantities, customers without an order, customer documents and draft orders with confirmation.",
+        "translations": {
+          "fr-FR": {
+            "subtitle": "Commandes et production",
+            "description": "Nerira gère les commandes des professionnels et les réservations de la boutique en ligne des artisans boulangers. Connecté avec votre compte Nerira, ChatGPT consulte vos commandes, clients, catalogue, production, réservations, bons de livraison et relevés mensuels. Si vous l'autorisez, il peut aussi préparer une commande brouillon, en changer les lignes ou mettre à jour une fiche client ou article, toujours après votre confirmation. Il ne voit que les organisations et les sites auxquels votre compte a accès, avec vos droits. Les actions sensibles (équipe, facturation, paiements, remboursements) restent dans Nerira."
+          }
+        }
       }
     }
   },
