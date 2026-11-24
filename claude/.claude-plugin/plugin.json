@@ -18,6 +18,7 @@
   ],
   "license": "MIT",
   "repository": "https://github.com/nerirahq/nerira-plugins",
+  "icon": "./icon.png",
   "privacyPolicyUrl": "https://nerira.com/privacy",
   "documentationUrl": "https://nerira.com/ai-assistants",
   "supportUrl": "https://nerira.com/ai-assistants",
