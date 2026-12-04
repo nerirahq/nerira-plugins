@@ -1,6 +1,18 @@
 # Plugin Claude Nerira
 
-Ce plugin connecte Claude à votre espace Nerira, avec votre compte et vos droits : commandes, production, clients, catalogue, réservations, bons de livraison, relevés et grilles tarifaires. Si vous l'autorisez, Claude peut aussi préparer des commandes brouillon, en changer les lignes et mettre à jour vos fiches, en vous demandant de confirmer chaque modification. Claude peut ensuite répondre à des questions comme « fais le point du jour », « combien de baguettes demain ? », « qui n'a pas encore commandé pour demain ? » ou « retrouve le bon de livraison de vendredi », et préparer une commande reçue par téléphone.
+Ce plugin connecte Claude à votre espace Nerira, avec votre compte et vos droits : commandes, production, clients, catalogue, réservations, bons de livraison, relevés et grilles tarifaires. Claude peut répondre à des questions comme « fais le point du jour », « combien de baguettes demain ? », « qui n'a pas encore commandé pour demain ? » ou « retrouve le bon de livraison de vendredi », et préparer une commande reçue par téléphone.
+
+## Ce que les outils du serveur peuvent faire
+
+Le plugin déclare le serveur MCP de Nerira. Avec l'accès en lecture seule, ses outils ne font que lire. Avec l'accès en lecture et écriture, que vous choisissez pour chaque organisation, ils peuvent aussi, après votre confirmation à chaque fois :
+
+- **envoyer** une commande à la boulangerie, la rouvrir, en changer ou en **supprimer** des lignes ;
+- créer ou modifier un client ou un article (prix, TVA, visibilité), ou le **désactiver** ;
+- créer, modifier, **annuler** ou **refuser** une réservation de la boutique en ligne ; ces actions **envoient un e-mail** au client particulier, et une notification ou un SMS si la boutique les a activés ;
+- **enregistrer un paiement** déjà reçu en boutique (espèces ou carte au comptoir) sur une réservation ; le client reçoit un e-mail de confirmation. Aucun outil n'effectue de paiement ni ne déplace d'argent ;
+- modifier la boutique en ligne publique : la **publier** ou la **retirer** d'internet, changer ses réglages, ses points de retrait et leurs horaires.
+
+Aucun outil ne change les accès : la gestion de l'équipe, des droits, de l'abonnement et des remboursements reste dans Nerira.
 
 ## Connexion avec votre compte Nerira (par défaut)
 
@@ -46,7 +58,7 @@ claude mcp add --transport http nerira https://mcp.nerira.com/mcp --header "Auth
 
 ## Sécurité
 
-- Claude ne fait que ce que votre rôle permet, dans les organisations et avec le niveau d'accès que vous avez choisis ; il ne peut jamais gérer l'équipe, l'abonnement ni les remboursements.
+- Claude ne fait que ce que votre rôle permet, dans les organisations et avec le niveau d'accès que vous avez choisis ; il ne peut jamais gérer l'équipe, les accès, l'abonnement ni les remboursements.
 - Vous pouvez retirer une organisation ou déconnecter l'application à tout moment dans **Sécurité du compte** ; le propriétaire d'une organisation peut aussi la retirer dans **Réglages > Intégrations**. Dans Claude Code, `/mcp` > **Clear authentication** efface aussi la connexion de votre côté.
 - Une clé `nr_live_…` donne accès aux données de son organisation : ne la partagez jamais, révoquez-la dans **Réglages > Intégrations**.
 
