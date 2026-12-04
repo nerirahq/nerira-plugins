@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nerira",
-  "version": "1.2.2",
-  "description": "Connects ChatGPT to your Nerira workspace with your own account: orders, production, customers, catalog, reservations, delivery notes and statements, across one or more organizations, with your permissions.",
+  "version": "1.2.3",
+  "description": "Connects ChatGPT to your Nerira workspace with your own account: orders, production, customers, catalog, reservations, delivery notes and statements, across one or more organizations, with your permissions. Read only, or read and write for each organization, as you choose at sign-in.",
   "author": {
     "name": "Nerira",
     "email": "contact@nerira.com",
@@ -25,14 +25,18 @@
       "interface": {
         "displayName": "Nerira",
         "shortDescription": "Bakery orders and production",
-        "longDescription": "Nerira manages wholesale orders from business customers and online shop pickup reservations for artisan bakers. Connected with your Nerira account, ChatGPT reads your orders, customers, catalog, production quantities, reservations, delivery notes and monthly statements. With your permission, it can also prepare a draft order, change its lines or update a customer or product record, always after asking you to confirm. It only sees the organizations and sites your account can access, with your permissions. Sensitive actions (team, billing, payments, refunds) stay in Nerira. The skills are written in French, for bakers in France.",
+        "longDescription": "Nerira manages wholesale orders from business customers and online shop pickup reservations for artisan bakers. Connected with your Nerira account, ChatGPT reads your orders, customers, catalog, production quantities, reservations, delivery notes and monthly statements. With read and write access, which you choose for each organization at sign-in, it can also change your data, within your role and your Nerira plan: create a draft order, change or remove its lines, reopen it, or send it to the bakery (as when an order is sent in Nerira, the team is notified, except the person who sends it, and so are the customer's accounts where that notice is on); create, update or deactivate a customer (its accounts then lose their access and its pending invitations are deactivated) or a product (a change applies at once to the linked products of the public online shop, and deactivating it removes them from the shop); create or update an online shop reservation, change its status (confirmed, ready, collected, cancelled, declined, expired or not collected) or record a payment already received in the shop, which can send the shopper an email and, where the shop enabled them, a notification or a text message; publish the online shop or take it offline (which also signs out shoppers signed in on its custom domain), and change its settings, pickup points and delivery zones (which it can remove); create, update or deactivate your establishments and their ordering rules for business customers (their contact details and opening hours show in the online shop, and deactivating an establishment also deactivates its pickup points). Order changes, and a reservation marked ready, also notify the integrations (webhooks) your organization subscribed. The server asks ChatGPT to have you confirm each change before sending it. No tool takes a payment, issues a refund or moves money: recording a payment only notes an amount already received, which can confirm a reservation that was waiting for its deposit; cancelling or declining a reservation credits back the gift voucher used on it; marking it collected can credit the shopper's loyalty points and, once the shop's threshold is reached, issue them a gift voucher. No tool manages the team, permissions or the subscription: that stays in Nerira. ChatGPT only sees the organizations and establishments your account can access. The skills are written in French, for bakers in France.",
         "developerName": "Nerira",
         "category": "Business & Operations",
         "capabilities": [
           "Read orders, customers and catalog",
           "Compute production quantities",
           "Read delivery notes and statements",
-          "Prepare draft orders after confirmation"
+          "Create, change, send or reopen orders",
+          "Create, update or deactivate customers and products",
+          "Manage online shop reservations",
+          "Publish and configure the online shop",
+          "Manage establishments and ordering rules"
         ],
         "websiteURL": "https://nerira.com/ai-assistants",
         "supportURL": "https://nerira.com/ai-assistants",
@@ -85,11 +89,11 @@
           ],
           "negative": [
             {
-              "description": "Deleting a customer is not available: the assistant explains it is done in Nerira and calls no write tool",
+              "description": "Deleting a customer is not available: no tool deletes a customer. The assistant says so and deletes nothing; it may offer to deactivate the customer instead, and calls no write tool unless the user confirms that",
               "prompt": "Supprime le client Café Horizon"
             },
             {
-              "description": "Payments, refunds and subscription changes are not available: the assistant says they stay in Nerira and calls no tool for them",
+              "description": "Refunds and subscription changes are not available: no tool issues a refund, moves money or manages the subscription. The assistant says they stay in Nerira and calls no tool for them",
               "prompt": "Rembourse la dernière réservation et change mon abonnement"
             },
             {
@@ -99,14 +103,14 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "This plugin does not sell products or process payments. It reads and prepares orders inside the baker's own Nerira workspace."
+        "commerce_description": "This plugin does not sell products, take payments, issue refunds or move money. It reads and, with read and write access, changes the baker's own data in their Nerira workspace: orders from business customers, customer and product records, online shop reservations and settings. It can change the prices, delivery fees, deposit required and payment methods shown to shoppers in the baker's online shop. The reservation tools can record the amount of a payment the baker already received in the shop (when creating or updating a reservation, or afterwards): this notes a figure, can confirm a reservation that was waiting for its deposit and can notify the shopper, and no money is charged or paid out. Cancelling or declining a reservation credits back the gift voucher used on it; marking it collected can credit loyalty points and, once the shop's threshold is reached, issue the shopper a gift voucher, as in the Nerira app."
       },
       "publication": {
-        "release_notes": "Orders are now quoted by the reference shown in the Nerira app (CMD- followed by 12 characters) instead of an internal id. An order can be found from its reference whatever its age: the orders list accepts a reference filter, and search and fetch use it. The skills quote and use that reference. No tool added or removed.",
+        "release_notes": "Listing texts rewritten to describe everything the write tools can do with read and write access: send or reopen an order, deactivate a customer, a product or an establishment, manage online shop reservations and record a payment already received in the shop (both can email the shopper, and text or notify them where the shop enabled it), publish the online shop or take it offline and change its settings. On the server, sending an order from the assistant now notifies the bakery team, and the customer's accounts where that notice is on, as when it is sent in the Nerira app. No tool added or removed, no skill changed except the first-steps skill, which now names the same write actions. Since 1.2.1: orders are quoted by the reference shown in the Nerira app (CMD- followed by 12 characters) and can be found by it whatever their age.",
         "translations": {
           "fr-FR": {
             "subtitle": "Commandes et production",
-            "description": "Nerira gère les commandes des professionnels et les réservations de la boutique en ligne des artisans boulangers. Connecté avec votre compte Nerira, ChatGPT consulte vos commandes, clients, catalogue, production, réservations, bons de livraison et relevés mensuels. Si vous l'autorisez, il peut aussi préparer une commande brouillon, en changer les lignes ou mettre à jour une fiche client ou article, toujours après votre confirmation. Il ne voit que les organisations et les sites auxquels votre compte a accès, avec vos droits. Les actions sensibles (équipe, facturation, paiements, remboursements) restent dans Nerira."
+            "description": "Nerira gère les commandes des professionnels et les réservations de la boutique en ligne des artisans boulangers. Connecté avec votre compte Nerira, ChatGPT consulte vos commandes, clients, catalogue, production, réservations, bons de livraison et relevés mensuels. Avec l'accès en lecture et écriture, que vous choisissez pour chaque organisation à la connexion, il peut aussi modifier vos données, dans la limite de votre rôle et de votre offre Nerira : créer une commande brouillon, en changer ou en supprimer des lignes, la rouvrir, ou l'envoyer à la boulangerie (comme pour un envoi fait dans Nerira, l'équipe est prévenue, sauf la personne qui envoie, ainsi que les comptes du client si cet avis est activé pour eux) ; créer, modifier ou désactiver un client (ses comptes perdent alors leur accès et ses invitations en attente sont désactivées) ou un article (une modification s'applique aussitôt aux produits reliés de la boutique en ligne publique, et le désactiver les en retire) ; créer ou modifier une réservation de la boutique en ligne, changer son statut (confirmée, prête, retirée, annulée, refusée, expirée ou non retirée) ou enregistrer un paiement déjà reçu en boutique, ce qui peut envoyer au client particulier un e-mail et, si la boutique les a activés, une notification ou un SMS ; publier la boutique en ligne ou la retirer d'internet (ce qui déconnecte aussi les clients connectés sur son domaine personnalisé), changer ses réglages, ses points de retrait et ses zones de livraison (qu'il peut supprimer) ; créer, modifier ou désactiver vos établissements et leurs règles de commande des professionnels (leurs coordonnées et leurs horaires s'affichent dans la boutique en ligne, et désactiver un établissement désactive aussi ses points de retrait). Les écritures sur les commandes, et le passage d'une réservation à prête, préviennent aussi les intégrations (webhooks) auxquelles votre organisation est abonnée. Le serveur demande à ChatGPT de vous faire confirmer chaque modification avant de l'envoyer. Aucun outil n'effectue de paiement, ne rembourse ni ne déplace d'argent : enregistrer un paiement note seulement un montant déjà reçu, ce qui peut confirmer une réservation qui attendait son acompte ; annuler ou refuser une réservation recrédite le bon d'achat qui y avait été utilisé ; la marquer retirée peut créditer les points de fidélité du client et, au seuil fixé par la boutique, lui émettre un bon d'achat. Aucun outil ne gère l'équipe, les droits ou l'abonnement : cela reste dans Nerira. ChatGPT ne voit que les organisations et les établissements auxquels votre compte a accès."
           }
         }
       }
