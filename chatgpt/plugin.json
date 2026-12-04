@@ -62,13 +62,13 @@
               "description": "Orders planned for a given date",
               "prompt": "Quelles commandes sont prévues demain ?",
               "tools_triggered": "orders_list",
-              "expected_behavior": "Lists tomorrow's orders with customer name (Café Horizon, Hôtel du Parc, Boulangerie des Halles) and status, reading every page of results."
+              "expected_behavior": "Lists tomorrow's orders with customer name and status, reading every page of results. The demo customers are Boulangerie des Halles, Hôtel du Parc and Café Horizon; Café Horizon has no order on Fridays, and nothing is delivered on Sundays, 25 December and 1 January, so the list can be shorter or empty."
             },
             {
               "description": "Delivery notes of one customer",
               "prompt": "Montre les bons de livraison de la Boulangerie des Halles ce mois-ci",
               "tools_triggered": "search, delivery_notes_list",
-              "expected_behavior": "Finds the customer and returns its delivery notes for the current month, including DEMO-BL-001 with its number, date and status."
+              "expected_behavior": "Finds the customer and returns its delivery notes for the current month, one per delivery day, each with its number (BL-…), date and status."
             },
             {
               "description": "Draft order created only after explicit confirmation",
