@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nerira",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Connects ChatGPT to your Nerira workspace with your own account: orders, production, customers, catalog, reservations, delivery notes and statements, across one or more organizations, with your permissions.",
   "author": {
     "name": "Nerira",
@@ -102,7 +102,7 @@
         "commerce_description": "This plugin does not sell products or process payments. It reads and prepares orders inside the baker's own Nerira workspace."
       },
       "publication": {
-        "release_notes": "New Nerira logo and brand colours. The online shop configuration now reports whether allergen information is shown, and lets a shop that sells no food turn it off; food businesses always show it. No tool added or removed.",
+        "release_notes": "Orders are now quoted by the reference shown in the Nerira app (CMD- followed by 12 characters) instead of an internal id. An order can be found from its reference whatever its age: the orders list accepts a reference filter, and search and fetch use it. The skills quote and use that reference. No tool added or removed.",
         "translations": {
           "fr-FR": {
             "subtitle": "Commandes et production",

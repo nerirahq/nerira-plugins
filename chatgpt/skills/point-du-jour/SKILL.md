@@ -34,4 +34,6 @@ En français, court, dans cet ordre, en sautant ce qui est vide :
 - **Réservations** : à remettre aujourd'hui.
 - **Bons de livraison** : émis ou manquants pour les commandes confirmées du jour.
 
+Quand tu cites une commande précise, donne sa référence (champ `reference`, « CMD-… »), jamais son identifiant.
+
 Termine par la première action à faire. N'invente jamais de chiffre : si un outil renvoie une erreur, dis quelle partie n'a pas pu être lue.

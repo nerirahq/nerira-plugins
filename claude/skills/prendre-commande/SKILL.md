@@ -18,6 +18,7 @@ Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une b
 2. **Date de livraison** : convertis « vendredi », « demain » ou « le 12 » en date AAAA-MM-JJ (fuseau Europe/Paris) et répète-la en toutes lettres dans le récapitulatif.
 3. **Articles** : `catalog_list` (`clientVisibleOnly: true`, toutes les pages) et rapproche chaque article demandé d'un article du catalogue par son nom. Si un article est introuvable ou ambigu (« pain » : baguette ou pain au levain ?), demande. Les quantités sont des nombres entiers positifs.
 4. **Commande existante** : `orders_list` avec `customerId`, `deliveryDateFrom` et `deliveryDateTo` = la date, `includeItems: true`.
+   - L'utilisateur désigne la commande par sa référence (« CMD-… ») : `orders_list` avec `reference` la retrouve directement, quel que soit son âge.
    - Un brouillon existe : propose de le compléter plutôt que d'en créer un second.
    - Une commande envoyée existe : indique-le et propose de la rouvrir (`orders_reopen`) pour la modifier, si l'heure limite n'est pas passée.
    - Une commande confirmée existe : la modification se fait dans Nerira ; ne crée pas de doublon.
@@ -47,4 +48,4 @@ Si un outil refuse (heure limite passée, article non disponible pour ce client,
 
 ## Réponse
 
-Une phrase de résultat : « Commande du vendredi 6 novembre pour le Café Horizon : brouillon créé, 2 articles » ou « … envoyée à la boutique ». Rappelle ce qui reste à faire (envoi, validation par la boutique).
+Une phrase de résultat : « Commande du vendredi 6 novembre pour le Café Horizon : brouillon créé, 2 articles » ou « … envoyée à la boutique ». Donne la référence de la commande (champ `reference` rendu par l'outil, « CMD-… ») : c'est elle que l'utilisateur retrouvera dans Nerira. Rappelle ce qui reste à faire (envoi, validation par la boutique).

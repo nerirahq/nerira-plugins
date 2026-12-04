@@ -1,6 +1,6 @@
 ---
 name: suivi-commandes
-description: Retrouve et résume les commandes Nerira d'un client, d'une date ou d'une période (statut, articles, site). À utiliser quand l'utilisateur demande « les commandes de tel client », « ce qui part mardi », « la commande de l'hôtel », ou compare des quantités d'une semaine à l'autre.
+description: Retrouve et résume les commandes Nerira d'un client, d'une date ou d'une période (statut, articles, site), ou une commande précise par sa référence « CMD-… ». À utiliser quand l'utilisateur demande « les commandes de tel client », « ce qui part mardi », « la commande de l'hôtel », « retrouve la commande CMD-… », ou compare des quantités d'une semaine à l'autre.
 ---
 
 # Suivi des commandes Nerira
@@ -18,6 +18,7 @@ Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une b
 
 ## Lire les commandes
 
+- Une commande précise : si l'utilisateur donne sa référence (« CMD- » suivi de 12 caractères, celle qu'il lit dans Nerira), `orders_list` avec `reference` la retrouve, quel que soit son âge. Avec le début d'une référence (au moins 4 caractères après « CMD- »), l'outil rend les commandes dont la référence commence ainsi, page par page comme le reste de la liste.
 - `orders_list` avec `customerId` et/ou `deliveryDateFrom` / `deliveryDateTo` (dates au format AAAA-MM-JJ, fuseau Europe/Paris), `includeItems: true` pour le détail des articles.
 - Pagination : tant que `has_more` est vrai, rappelle l'outil avec `cursor` = `next_cursor`. Si tu t'arrêtes avant la fin, dis que la liste est incomplète.
 - Statuts : `draft` brouillon, `submitted` envoyée (à valider), `confirmed` confirmée, `cancelled` annulée.
@@ -26,7 +27,7 @@ Une connexion peut couvrir plusieurs organisations. Si l'utilisateur nomme une b
 
 Jour de la semaine : calcule-le à partir de la date (calendrier grégorien, fuseau Europe/Paris), ne le devine jamais ; en cas de doute, n'écris que la date.
 
-- Une ligne par commande : date de livraison, client, statut en français, nombre d'articles.
+- Une ligne par commande : référence (champ `reference`, « CMD-… » ; jamais l'identifiant), date de livraison, client, statut en français, nombre d'articles.
 - Pour une comparaison, un petit tableau par article (quantité par semaine ou par jour).
 - Signale les commandes envoyées dont la date est passée.
 

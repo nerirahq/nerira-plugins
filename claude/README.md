@@ -38,7 +38,7 @@ claude mcp add --transport http nerira https://mcp.nerira.com/mcp --header "Auth
 ## Compétences incluses
 
 - **point-du-jour** : commandes à valider ou en retard, production du jour et du lendemain, réservations à remettre, bons de livraison du jour.
-- **suivi-commandes** : commandes d'un client, d'une date ou d'une période, avec le détail des articles.
+- **suivi-commandes** : commandes d'un client, d'une date ou d'une période, avec le détail des articles ; une commande précise par sa référence « CMD-… », quel que soit son âge.
 - **documents-clients** : bons de livraison, relevés mensuels et grilles tarifaires d'un client.
 - **prendre-commande** : prépare une commande à partir d'une demande en langage courant (« Café Horizon, vendredi : 20 baguettes »), montre le récapitulatif, puis la crée et l'envoie seulement après votre confirmation. Demande l'accès en lecture et écriture.
 - **production** : quantités à produire par article pour une date ou une période, commandes des professionnels et réservations de la boutique réunies.
