@@ -38,16 +38,10 @@ Aucun outil ne gère l'équipe ni les droits de ses membres, l'abonnement ou les
 
 ## Connexion avec votre compte Nerira (par défaut)
 
-Le plugin se connecte à `https://mcp.nerira.com/mcp` sans clé : la connexion se fait avec votre compte Nerira.
+Le plugin se connecte au serveur de Nerira (`https://mcp.nerira.com/mcp`) sans clé : la connexion se fait avec votre compte Nerira.
 
-1. Dans Claude Code, ajoutez la place de marché Nerira puis installez le plugin :
-
-   ```
-   /plugin marketplace add nerirahq/nerira-plugins
-   /plugin install nerira@nerira
-   ```
-
-2. Tapez `/mcp`, choisissez **nerira** puis **Authenticate** : votre navigateur ouvre la page de connexion Nerira.
+1. Ajoutez le plugin Nerira depuis l'annuaire des plugins de Claude.
+2. Quand Claude vous le propose, connectez le serveur **nerira** : votre navigateur ouvre la page de connexion Nerira.
 3. Connectez-vous, saisissez votre code de vérification, cochez une ou plusieurs organisations, choisissez le niveau d'accès de chacune (lecture seule, ou lecture et écriture) et l'organisation par défaut, puis cliquez sur **Autoriser**.
 4. Demandez « fais le point du jour sur Nerira ».
 
@@ -63,11 +57,7 @@ Dans claude.ai ou Claude Desktop, sans plugin, ajoutez la même adresse comme **
 
 ### Avec une clé à la place du compte
 
-Pour un script ou un outil sans OAuth : le propriétaire crée une connexion dans **Paramètres > Intégrations** (clé `nr_live_…`, lecture seule, une seule organisation), puis l'ajoute à la main, sans le plugin :
-
-```bash
-claude mcp add --transport http nerira https://mcp.nerira.com/mcp --header "Authorization: Bearer nr_live_…"
-```
+Pour un script ou un outil sans OAuth, le propriétaire peut créer une connexion dans **Paramètres > Intégrations** (lecture seule, une seule organisation) et l'utiliser dans cet outil, sans le plugin.
 
 ## Compétences incluses
 
@@ -81,8 +71,8 @@ claude mcp add --transport http nerira https://mcp.nerira.com/mcp --header "Auth
 ## Sécurité
 
 - Claude ne fait que ce que votre rôle permet, dans les organisations et avec le niveau d'accès que vous avez choisis ; il ne peut jamais gérer l'équipe ni les droits de ses membres, l'abonnement ou les remboursements.
-- Vous pouvez retirer une organisation ou déconnecter l'application à tout moment dans **Sécurité du compte** ; le propriétaire d'une organisation peut aussi la retirer dans **Paramètres > Intégrations**. Dans Claude Code, `/mcp` > **Clear authentication** efface aussi la connexion de votre côté.
-- Une clé `nr_live_…` donne accès aux données de son organisation : ne la partagez jamais, révoquez-la dans **Paramètres > Intégrations**.
+- Vous pouvez retirer une organisation ou déconnecter l'application à tout moment dans **Sécurité du compte** ; le propriétaire d'une organisation peut aussi la retirer dans **Paramètres > Intégrations**.
+- Une clé de connexion donne accès aux données de son organisation : ne la partagez jamais, révoquez-la dans **Paramètres > Intégrations**.
 
 ## Données envoyées
 
@@ -97,4 +87,4 @@ Les fichiers de ce plugin sont publiés sous licence MIT (fichier `LICENSE`). Le
 
 ## Adresse du serveur
 
-`https://mcp.nerira.com/mcp` (protocole MCP en HTTP). Toute application compatible avec l'autorisation OAuth de MCP peut s'y connecter avec un compte Nerira ; les autres utilisent l'en-tête `Authorization: Bearer <clé>`.
+`https://mcp.nerira.com/mcp` (protocole MCP en HTTP). Toute application compatible avec l'autorisation OAuth de MCP peut s'y connecter avec un compte Nerira ; les autres peuvent utiliser une connexion créée dans **Paramètres > Intégrations**.
